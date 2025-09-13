@@ -1,0 +1,95 @@
+# AI Knowledge Graph Builder Configuration
+
+# Entity Extraction Settings
+entity_extraction:
+  model: "en_core_web_lg"  # spaCy model to use
+  confidence_threshold: 0.7
+  include_noun_phrases: true
+  max_noun_phrase_length: 3
+  custom_patterns:
+    - email
+    - url
+    - phone
+
+# Relationship Detection Settings
+relationship_detection:
+  max_token_distance: 50  # Maximum distance between entities to consider relationships
+  methods:
+    - dependency  # Dependency parsing
+    - pattern    # Pattern matching
+    - cooccurrence  # Co-occurrence analysis
+  cooccurrence_threshold: 2  # Minimum co-occurrences to create relationship
+  confidence_weights:
+    dependency: 0.8
+    pattern: 0.9
+    cooccurrence: 0.6
+
+# Graph Visualization Settings
+visualization:
+  default_layout: "force"  # force, hierarchical, circular
+  node_size:
+    base: 20
+    scaling_factor: 2  # Multiply by node degree
+  edge_width:
+    base: 1
+    scaling_factor: 0.5  # Multiply by edge weight
+  physics:
+    enabled: true
+    solver: "forceAtlas2Based"
+    stabilization:
+      iterations: 100
+  colors:
+    Person: "#FF6B6B"
+    Organization: "#4ECDC4"
+    Location: "#45B7D1"
+    Date: "#F7DC6F"
+    Concept: "#BB8FCE"
+    Product: "#52BE80"
+    Event: "#F8B739"
+    Default: "#95A5A6"
+
+# Document Processing Settings
+document_processing:
+  chunk_size: 1000  # Characters per chunk
+  chunk_overlap: 200
+  supported_formats:
+    - pdf
+    - txt
+    - docx
+    - html
+    - md
+  ocr:
+    enabled: false  # Enable OCR for images in documents
+    languages: ["eng"]
+
+# Query Engine Settings
+query_engine:
+  embedding_model: "all-MiniLM-L6-v2"
+  similarity_threshold: 0.3
+  max_results: 10
+  include_context: true
+
+# Graph Storage Settings
+storage:
+  default_format: "json"
+  compression: false
+  include_metadata: true
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/kg_builder.log"
+
+# Performance Settings
+performance:
+  max_concurrent_files: 5
+  batch_size: 10
+  cache_embeddings: true
+  
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_enabled: true
+  max_upload_size: 52428800  # 50MB in bytes

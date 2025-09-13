@@ -1,0 +1,28 @@
+# Simplified requirements for quick setup
+# Core dependencies only
+
+# NLP
+spacy>=3.7.0
+sentence-transformers>=2.2.2
+
+# Graph
+networkx>=3.1
+pyvis>=0.3.2
+
+# Document processing
+PyPDF2>=3.0.1
+beautifulsoup4>=4.12.0
+python-docx>=1.0.0
+
+# Data
+pandas>=2.0.0
+numpy>=1.24.0
+
+# CLI and Web
+click>=8.1.0
+streamlit>=1.28.0
+rich>=13.6.0
+
+# Utilities
+pyyaml>=6.0.1
+requests>=2.31.0
